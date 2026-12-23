@@ -35,6 +35,11 @@ build-backend = "hatchling.build"
 ##### Tools #####
 #################
 
+[tool.uv]
+# fastapi requires both httpx and httpx2, but Starlette's TestClient imports httpx2 first
+# and only falls back to httpx, so httpx is never used. Excluded to drop it (and CVE-2026-142228).
+exclude-dependencies = ["httpx"]
+
 [tool.alembic]
 # Using mostly default settings. For additional settings, see:
 # https://alembic.sqlalchemy.org/en/latest/tutorial.html#using-pyproject-toml-for-configuration
