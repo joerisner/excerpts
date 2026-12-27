@@ -37,3 +37,7 @@ class Source(IdCreatedAtMixin, Base):
             raise NotImplementedError("S3 cover image resolution not yet implemented")
 
         return f"{config.API_STATIC_ASSETS_DIR}/images/default_cover_image.png"
+
+    def __str__(self) -> str:
+        """Object representation for admin panel relationship columns."""
+        return self.title

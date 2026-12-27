@@ -11,3 +11,7 @@ class Author(IdCreatedAtMixin, Base):
     last_name: Mapped[str] = mapped_column(String(50))
 
     sources = relationship("Source", back_populates="author", cascade="all, delete-orphan", order_by="Source.id")
+
+    def __str__(self) -> str:
+        """Object representation for admin panel relationship columns."""
+        return f"{self.first_name} {self.last_name}" if self.first_name else self.last_name
