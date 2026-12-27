@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 
+from excerpts.admin.main import admin
 from excerpts.api.main import api_router
 from excerpts.core.config import config
 
@@ -11,3 +12,6 @@ app = FastAPI(
 )
 
 app.include_router(api_router, prefix=config.API_PREFIX)
+
+# Mount Admin application
+admin.mount_to(app)
