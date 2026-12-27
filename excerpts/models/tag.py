@@ -13,3 +13,7 @@ class Tag(IdCreatedAtMixin, Base):
     slug: Mapped[str] = mapped_column(String(80), unique=True, index=True)
 
     excerpts = relationship("Excerpt", secondary="excerpt_tags", back_populates="tags", order_by="Excerpt.id")
+
+    def __str__(self) -> str:
+        """Object representation for admin panel relationship columns."""
+        return self.name

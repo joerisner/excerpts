@@ -1,6 +1,6 @@
 from typing import Literal, Self
 
-from pydantic import PostgresDsn, computed_field, model_validator
+from pydantic import PostgresDsn, SecretStr, computed_field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -15,6 +15,9 @@ class Config(BaseSettings):
     API_OPENAPI_URL: str | None = None
     API_DOCS_URL: str | None = "/api/docs"
     API_STATIC_ASSETS_DIR: str = "/excerpts/assets"
+
+    # Admin
+    ADMIN_SECRET_KEY: SecretStr | None = None
 
     # Database
     ECHO_SQL: bool = False
@@ -41,6 +44,9 @@ class Config(BaseSettings):
     def _enforce_non_default_secrets(self) -> Self:
         if self.POSTGRES_PASSWORD == "password" and self.ENVIRONMENT not in ["dev", "test"]:  # noqa: S105
             raise ValueError("Refusing to use default value for POSTGRES_PASSWORD.")
+
+        if not self.ADMIN_SECRET_KEY and self.ENVIRONMENT not in ["dev", "test"]:
+            raise ValueError("ADMIN_SECRET_KEY must be set.")
 
         return self
 
